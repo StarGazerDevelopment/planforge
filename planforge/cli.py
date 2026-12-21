@@ -1,4 +1,4 @@
-"""CLI for planforge (stdlib only)."""
+﻿"""CLI for planforge (stdlib only)."""
 from __future__ import annotations
 
 import argparse
@@ -10,7 +10,7 @@ from planforge.plan import PlanError, build_plan, parse_spec_text, verify_plan
 
 def _load_spec(path):
     try:
-        with open(path, "r", encoding="utf-8") as fh:
+        with open(path, "r", encoding="utf-8-sig") as fh:
             text = fh.read()
     except OSError as exc:
         raise PlanError(str(exc))
@@ -66,7 +66,7 @@ def main(argv=None):
                 print(_summary(plan))
             return 0
         if args.command == "verify":
-            with open(args.plan, "r", encoding="utf-8") as fh:
+            with open(args.plan, "r", encoding="utf-8-sig") as fh:
                 plan = json.load(fh)
             problems = verify_plan(plan)
             if problems:
@@ -77,7 +77,7 @@ def main(argv=None):
             print(f"plan OK: {plan.get('run_count')} runs, manifest {plan.get('manifest_hash', '')[:12]}")
             return 0
         if args.command == "show":
-            with open(args.plan, "r", encoding="utf-8") as fh:
+            with open(args.plan, "r", encoding="utf-8-sig") as fh:
                 plan = json.load(fh)
             runs = plan.get("runs", [])
             if not 0 <= args.run < len(runs):
